@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: personal-site
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: ADMIN_DEFAULT_PASSWORD
+        value: admin123
+      - key: JWT_SECRET
+        generateValue: true
