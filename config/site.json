@@ -1,0 +1,21 @@
+{
+  "profile": {
+    "name": "张三",
+    "avatar": "/uploads/avatar.jpg",
+    "bio": "全栈开发者，热爱开源。\n\n擅长 **React** 和 **Node.js**，也喜欢用 **Python** 做数据分析和自动化。\n\n这个站点用于分享我收集的资源和日常工具。",
+    "skills": ["JavaScript", "React", "Node.js", "Python", "Docker", "MySQL", "Git", "Linux"],
+    "social": {
+      "email": "zhangsan@example.com",
+      "github": "https://github.com/zhangsan",
+      "twitter": "https://twitter.com/zhangsan",
+      "blog": "https://zhangsan.dev"
+    }
+  },
+  "site": {
+    "title": "张三的个人主页",
+    "description": "欢迎来到我的个人空间",
+    "foundedDate": "2024-01-01",
+    "uploadAllowedTypes": ["jpg","jpeg","png","gif","svg","pdf","zip","rar","7z","doc","docx","xls","xlsx","ppt","pptx","txt","md","mp4","mp3","apk"],
+    "uploadMaxSizeMB": 50
+  }
+}

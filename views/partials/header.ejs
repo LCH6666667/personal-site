@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' - ' : '' %><%= config.site.title %></title>
+  <meta name="description" content="<%= config.site.description %>">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- ===== 导航栏 ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">
+        <span class="logo-icon">🏠</span>
+        <span class="logo-text"><%= config.site.title %></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/"      class="<%= currentPath === '/' ? 'active' : '' %>">首页</a></li>
+        <li><a href="/files" class="<%= currentPath === '/files' ? 'active' : '' %>">文件管理</a></li>
+        <li><a href="/links" class="<%= currentPath === '/links' ? 'active' : '' %>">链接管理</a></li>
+        <li><a href="/admin" class="<%= currentPath === '/admin' ? 'active' : '' %>">数据管理</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- 主题切换 -->
+        <button class="theme-toggle" id="themeToggle" title="切换暗色/亮色模式" aria-label="切换主题">
+          <span class="theme-icon" id="themeIcon">🌙</span>
+        </button>
+
+        <!-- 用户区域（由 JS 动态渲染） -->
+        <div class="nav-user" id="navUser">
+          <a href="/login" class="btn btn-sm btn-outline">登录</a>
+        </div>
+
+        <!-- 汉堡菜单 -->
+        <button class="hamburger" id="hamburgerBtn" aria-label="菜单" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">

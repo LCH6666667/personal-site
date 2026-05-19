@@ -1,0 +1,56 @@
+<%- include('partials/header', { title: '首页' }) %>
+
+<!-- ===== 个人信息区域 ===== -->
+<section class="profile-section">
+  <div class="profile-card card">
+    <!-- 头像 -->
+    <div class="profile-avatar">
+      <img src="<%= profile.avatar %>"
+           alt="<%= profile.name %>"
+           onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%23ddd%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2255%22 text-anchor=%22middle%22 dy=%22.35em%22 font-size=%2240%22>👤</text></svg>'">
+    </div>
+    <!-- 姓名 -->
+    <h1 class="profile-name"><%= profile.name %></h1>
+    <!-- 简介（支持 Markdown 渲染） -->
+    <div class="profile-bio markdown-body" id="profileBio">
+      <%- profile.bio
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.+?)\*/g, '<em>$1</em>')
+        .replace(/\n/g, '<br>') %>
+    </div>
+
+    <!-- 技能标签 -->
+    <div class="profile-skills">
+      <% profile.skills.forEach(function(skill) { %>
+        <span class="skill-tag"><%= skill %></span>
+      <% }) %>
+    </div>
+
+    <!-- 社交链接 -->
+    <div class="profile-social">
+      <% if (profile.social.email) { %>
+        <a href="mailto:<%= profile.social.email %>" class="social-link" title="邮箱" target="_blank" rel="noopener">
+          <span class="social-icon">📧</span> Email
+        </a>
+      <% } %>
+      <% if (profile.social.github) { %>
+        <a href="<%= profile.social.github %>" class="social-link" title="GitHub" target="_blank" rel="noopener">
+          <span class="social-icon">🐙</span> GitHub
+        </a>
+      <% } %>
+      <% if (profile.social.twitter) { %>
+        <a href="<%= profile.social.twitter %>" class="social-link" title="Twitter" target="_blank" rel="noopener">
+          <span class="social-icon">🐦</span> Twitter
+        </a>
+      <% } %>
+      <% if (profile.social.blog) { %>
+        <a href="<%= profile.social.blog %>" class="social-link" title="博客" target="_blank" rel="noopener">
+          <span class="social-icon">📝</span> Blog
+        </a>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer', { runDays: runDays, visits: visits }) %>

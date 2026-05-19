@@ -1,0 +1,40 @@
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <% if (typeof runDays !== 'undefined') { %>
+        <p>本站已运行 <strong><%= runDays %></strong> 天</p>
+      <% } %>
+      <% if (typeof visits !== 'undefined') { %>
+        <p>页面刷新次数：<strong><%= visits %></strong></p>
+      <% } %>
+      <p class="footer-copy">&copy; <%= new Date().getFullYear() %> <%= config.profile.name %>. Powered by Node.js + Express.</p>
+    </div>
+  </footer>
+
+  <!-- Toast 通知容器 -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- 确认对话框 -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal-box">
+      <h3>⚠️ 操作确认</h3>
+      <p id="confirmMsg"></p>
+      <div class="modal-btns">
+        <button class="btn btn-secondary" id="confirmCancel">取消</button>
+        <button class="btn btn-danger" id="confirmOk">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 图片预览灯箱 -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <span class="lightbox-arrow lightbox-prev" id="lightboxPrev">&#10094;</span>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    <span class="lightbox-arrow lightbox-next" id="lightboxNext">&#10095;</span>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

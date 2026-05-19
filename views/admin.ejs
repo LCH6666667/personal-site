@@ -1,0 +1,59 @@
+<%- include('partials/header', { title: '数据管理' }) %>
+
+<section class="page-section">
+  <h2 class="page-title">⚙️ 数据管理</h2>
+
+  <!-- ===== 统计卡片 ===== -->
+  <div class="stats-grid">
+    <div class="card stat-card">
+      <div class="stat-icon">📁</div>
+      <div class="stat-num"><%= stats.fileCount %></div>
+      <div class="stat-label">文件总数</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-icon">🔗</div>
+      <div class="stat-num"><%= stats.linkCount %></div>
+      <div class="stat-label">链接总数</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-icon">💾</div>
+      <div class="stat-num"><%= stats.totalSize %></div>
+      <div class="stat-label">存储占用</div>
+    </div>
+  </div>
+
+  <!-- ===== 数据导入导出 ===== -->
+  <div class="card admin-card">
+    <h3>📦 数据导出 / 导入</h3>
+    <div class="admin-actions">
+      <!-- 导出 -->
+      <div class="admin-action-item">
+        <h4>导出链接数据</h4>
+        <p class="admin-desc">将所有网盘链接导出为 JSON 文件，可用于备份或迁移</p>
+        <a href="/api/admin/export" class="btn btn-primary" download>📥 导出 JSON</a>
+      </div>
+      <!-- 导入 -->
+      <div class="admin-action-item">
+        <h4>导入链接数据</h4>
+        <p class="admin-desc">上传之前导出的 JSON 文件，合并模式（不覆盖已有数据）</p>
+        <div class="import-area">
+          <input type="file" id="importFileInput" accept=".json" class="form-input">
+          <button class="btn btn-secondary" id="importBtn">📤 导入</button>
+        </div>
+        <p class="admin-desc admin-note">需要管理密码验证</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 清除所有文件 ===== -->
+  <div class="card admin-card danger-card">
+    <h3>🗑️ 危险操作</h3>
+    <div class="admin-action-item">
+      <h4>清除所有上传文件</h4>
+      <p class="admin-desc">此操作将删除 public/uploads/ 目录下的所有文件，不可撤销！</p>
+      <button class="btn btn-danger" id="clearFilesBtn">清除所有文件</button>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

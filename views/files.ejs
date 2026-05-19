@@ -1,0 +1,61 @@
+<%- include('partials/header', { title: '文件管理' }) %>
+
+<section class="page-section">
+  <h2 class="page-title">📁 文件管理</h2>
+
+  <!-- ===== 上传区域 ===== -->
+  <div class="card upload-card">
+    <h3>上传文件</h3>
+    <!-- 拖拽上传区域 -->
+    <div class="upload-dropzone" id="uploadDropzone">
+      <div class="upload-dropzone-content">
+        <span class="upload-icon">📤</span>
+        <p>拖拽文件到此处，或 <span class="upload-browse">点击选择文件</span></p>
+        <p class="upload-hint">支持: <%= uploadAllowedTypes.join(', ') %> | 单文件最大 <%= uploadMaxSizeMB %>MB</p>
+      </div>
+      <input type="file" id="fileInput" class="upload-input-hidden" multiple>
+    </div>
+    <!-- 待上传文件列表 -->
+    <div class="upload-queue" id="uploadQueue"></div>
+    <!-- 上传进度条 -->
+    <div class="upload-progress" id="uploadProgress" style="display:none">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span class="progress-text" id="progressText">0%</span>
+    </div>
+    <!-- 上传按钮（点击后弹出密码验证） -->
+    <button class="btn btn-primary" id="uploadBtn" disabled>上传文件</button>
+  </div>
+
+  <!-- ===== 文件列表区域 ===== -->
+  <div class="card file-list-card">
+    <div class="file-list-header">
+      <h3>文件列表 (<span id="fileCount">0</span>)</h3>
+      <div class="file-list-actions">
+        <input type="text" class="form-input search-input" id="fileSearch" placeholder="🔍 搜索文件名...">
+        <button class="btn btn-sm btn-outline" id="selectAllBtn">全选</button>
+        <button class="btn btn-sm btn-danger" id="batchDeleteBtn" style="display:none">批量删除</button>
+      </div>
+    </div>
+    <!-- 文件表格 -->
+    <div class="table-responsive">
+      <table class="file-table" id="fileTable">
+        <thead>
+          <tr>
+            <th class="col-check"><input type="checkbox" id="selectAllCheck"></th>
+            <th class="col-name">文件名</th>
+            <th class="col-size">大小</th>
+            <th class="col-time">上传时间</th>
+            <th class="col-actions">操作</th>
+          </tr>
+        </thead>
+        <tbody id="fileTableBody">
+          <tr><td colspan="5" class="table-empty">加载中...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

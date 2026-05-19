@@ -1,0 +1,28 @@
+<%- include('partials/header', { title: '注册' }) %>
+
+<section class="auth-page">
+  <div class="auth-card card">
+    <h2 class="auth-title">📝 用户注册</h2>
+    <form id="registerForm" class="auth-form">
+      <div class="form-group">
+        <label for="regUsername">用户名</label>
+        <input type="text" id="regUsername" class="form-input" placeholder="2~20个字符，字母/数字/下划线/中文" required minlength="2" maxlength="20" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label for="regPassword">密码</label>
+        <input type="password" id="regPassword" class="form-input" placeholder="至少4位" required minlength="4" autocomplete="new-password">
+      </div>
+      <div class="form-group">
+        <label for="regPassword2">确认密码</label>
+        <input type="password" id="regPassword2" class="form-input" placeholder="再次输入密码" required minlength="4" autocomplete="new-password">
+      </div>
+      <p class="form-error" id="regError" style="display:none"></p>
+      <button type="submit" class="btn btn-primary btn-full">注 册</button>
+    </form>
+    <p class="auth-switch">
+      已有账号？<a href="/login">立即登录</a>
+    </p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

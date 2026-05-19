@@ -1,0 +1,71 @@
+<%- include('partials/header', { title: '链接管理' }) %>
+
+<section class="page-section">
+  <h2 class="page-title">🔗 网盘链接管理</h2>
+
+  <!-- ===== 添加链接表单 ===== -->
+  <div class="card add-link-card">
+    <h3>添加链接</h3>
+    <form id="addLinkForm" class="link-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="linkUrl">链接地址 *</label>
+          <input type="url" id="linkUrl" class="form-input" placeholder="https://pan.baidu.com/s/..." required>
+        </div>
+        <div class="form-group">
+          <label for="linkType">网盘类型 *</label>
+          <select id="linkType" class="form-input" required>
+            <option value="">请选择</option>
+            <option value="百度网盘">百度网盘</option>
+            <option value="阿里云盘">阿里云盘</option>
+            <option value="夸克网盘">夸克网盘</option>
+            <option value="123云盘">123云盘</option>
+            <option value="天翼云盘">天翼云盘</option>
+            <option value="蓝奏云">蓝奏云</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="linkCode">提取码（选填）</label>
+          <input type="text" id="linkCode" class="form-input" placeholder="如: 1234">
+        </div>
+        <div class="form-group">
+          <label for="linkTags">标签（选填，用逗号分隔）</label>
+          <input type="text" id="linkTags" class="form-input" placeholder="如: 电影, 4K, 合集">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="linkNote">备注说明（选填）</label>
+        <textarea id="linkNote" class="form-input form-textarea" rows="2" placeholder="资源描述..."></textarea>
+      </div>
+      <p class="form-error" id="linkFormError" style="display:none"></p>
+      <button type="submit" class="btn btn-primary">添加链接</button>
+    </form>
+  </div>
+
+  <!-- ===== 筛选栏 ===== -->
+  <div class="card filter-card">
+    <div class="filter-row">
+      <select id="filterType" class="form-input filter-select">
+        <option value="all">全部类型</option>
+        <option value="百度网盘">百度网盘</option>
+        <option value="阿里云盘">阿里云盘</option>
+        <option value="夸克网盘">夸克网盘</option>
+        <option value="123云盘">123云盘</option>
+        <option value="天翼云盘">天翼云盘</option>
+        <option value="蓝奏云">蓝奏云</option>
+        <option value="其他">其他</option>
+      </select>
+      <input type="text" id="searchLinks" class="form-input search-input" placeholder="🔍 搜索链接、标签、备注...">
+    </div>
+  </div>
+
+  <!-- ===== 链接卡片列表 ===== -->
+  <div class="links-grid" id="linksGrid">
+    <p class="links-empty">加载中...</p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
